@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Stata analysis of whether sales prices differed after a Metro station opened and how that difference varied with proximity.">
+  <meta name="theme-color" content="#f8f7f2">
+  <title>Metro access and Fairfax County home prices | Abhay Sharma</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script src="../../assets/menu.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap site-title"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">AS</span> <span>Abhay Sharma</span></a></div>
+    <nav class="wrap site-nav" aria-label="Main navigation"><ul class="nav-list">
+<li class="nav-item"><a href="../../index.html" class="top-link">Home</a></li>
+<li class="nav-item"><a href="../../experience/index.html" class="top-link">Experience</a></li>
+<li class="nav-item has-menu">
+          <a href="../index.html" class="top-link active">Projects</a><button class="submenu-toggle" type="button" hidden aria-expanded="false" aria-controls="projects-submenu" aria-label="Toggle projects submenu"><span aria-hidden="true">⌄</span></button>
+          <div class="submenu" id="projects-submenu" hidden><div><p>Selected projects</p><ul><li><a href="../responsible-ai/index.html">Responsible AI in global health</a></li><li><a href="index.html" aria-current="page">Metro access and home prices</a></li><li><a href="../big-ai-small-business/index.html">Big AI, Small Business</a></li><li><a href="../recloth/index.html">Redefining Recloth</a></li></ul></div></div>
+        </li>
+<li class="nav-item has-menu">
+          <a href="../../writing/index.html" class="top-link">Writing</a><button class="submenu-toggle" type="button" hidden aria-expanded="false" aria-controls="writing-submenu" aria-label="Toggle writing submenu"><span aria-hidden="true">⌄</span></button>
+          <div class="submenu" id="writing-submenu" hidden><div><p>Clinical AI policy</p><ul><li><a href="../../writing/clinical-ai/index.html">Paper overview</a></li><li><a href="../../writing/clinical-ai/problem-analysis/index.html">Problem analysis</a></li><li><a href="../../writing/clinical-ai/policy-history/index.html">Policy history</a></li><li><a href="../../writing/clinical-ai/public-opinion/index.html">Public opinion</a></li><li><a href="../../writing/clinical-ai/stakeholder-analysis/index.html">Stakeholder analysis</a></li></ul></div><div><p>GW writing</p><ul><li><a href="../../writing/new-jersey/index.html">The Politics of New Jersey</a></li><li><a href="../../writing/tecno/index.html">TECNO Mobile</a></li><li><a href="../../writing/sembcorp/index.html">Sembcorp</a></li><li><a href="../../writing/dodd-frank/index.html">Congress and Dodd–Frank</a></li></ul></div></div>
+        </li>
+<li class="nav-item"><a href="../../about/index.html" class="top-link">About</a></li>
+<li class="nav-item"><a href="../../assets/Abhay_Sharma_Resume.pdf" class="top-link">Résumé</a></li>
+</ul></nav>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../index.html">Projects</a><span aria-hidden="true">/</span><span aria-current="page">Metro access and Fairfax County home prices</span></nav>
+    <header class="page-intro"><p class="eyebrow">George Washington University · Econometrics · 2021</p><h1>Metro access and Fairfax County home prices</h1><p class="lead">A Stata analysis of whether sales prices differed after a Metro station opened and how that difference varied with proximity.</p></header><div class="article-copy"><section><h2>Research design</h2><p>I worked with Fairfax County real estate transactions and Metro opening dates. I cleaned the data in Stata, defined proximity as being within two miles of a station, and created an interaction between proximity and whether the sale followed the station opening. The fitted model used 411,010 transactions.</p></section>
+<section><h2>What the model estimates</h2><p>I modeled the log of sale price with parcel fixed effects and controls for home age and its square. The fixed effects account for characteristics of a parcel that stay constant over time. The post-opening and interaction coefficients imply a larger after-versus-before price difference within two miles.</p></section>
+<section><h2>How I interpret it</h2><p>The chart converts the log-price estimates to percent differences. Because nearby neighborhoods and local markets can change at the same time as transit service, a follow-up would test pre-opening trends and how sensitive the comparison is to the two-mile cutoff.</p></section><figure class="demo model">
+          <figcaption>
+            <p class="eyebrow">411,010 sales in the regression</p>
+            <strong>Estimated price difference after vs. before a station opened</strong>
+          </figcaption>
+          <ul class="model-rows">
+            <li>
+              <p class="model-value"><span>Within 2 miles</span><strong>+16.6%</strong></p>
+              <div class="model-track" aria-hidden="true"><span style="--bar-length: 82.8%"></span></div>
+            </li>
+            <li>
+              <p class="model-value"><span>Farther than 2 miles</span><strong>+2.9%</strong></p>
+              <div class="model-track" aria-hidden="true"><span style="--bar-length: 14.4%"></span></div>
+            </li>
+          </ul>
+          <div class="model-scale" aria-hidden="true"><span>0%</span><span>10%</span><span>20%</span></div>
+          <p class="model-note">Percentages come from the regression’s log-price estimates. The estimate within two miles combines the post-opening and proximity interaction terms.</p>
+        </figure></div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><strong>Abhay Sharma</strong><br>Durham, North Carolina</div>
+      <div class="footer-links">
+        <a href="mailto:abhay.sharma@duke.edu">abhay.sharma@duke.edu</a>
+        <a href="https://www.linkedin.com/in/abhaysharma47">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
