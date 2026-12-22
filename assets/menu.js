@@ -1,38 +1,29 @@
-const siteTitle = document.querySelector(".site-title");
+const darkMode = document.querySelector("#dark-mode");
 
-if (siteTitle) {
+if (darkMode) {
   const themeKey = "portfolio-theme";
-  const root = document.documentElement;
   const themeColor = document.querySelector('meta[name="theme-color"]');
-  const themeToggle = document.createElement("button");
-  themeToggle.type = "button";
-  themeToggle.className = "theme-toggle";
-  themeToggle.textContent = "Dark mode";
 
-  function applyTheme(dark) {
-    root.dataset.theme = dark ? "dark" : "light";
-    themeToggle.setAttribute("aria-pressed", String(dark));
+  try {
+    darkMode.checked = localStorage.getItem(themeKey) === "dark";
+  } catch {
+    // The checkbox still changes the theme when storage is unavailable.
+  }
+
+  function syncTheme() {
+    document.documentElement.dataset.theme = darkMode.checked ? "dark" : "light";
     if (themeColor) {
-      themeColor.content = getComputedStyle(root).getPropertyValue("--paper").trim();
+      themeColor.content = getComputedStyle(document.documentElement).getPropertyValue("--paper").trim();
     }
   }
 
-  let dark = false;
-  try {
-    dark = localStorage.getItem(themeKey) === "dark";
-  } catch {
-    // The toggle still works on this page when storage is unavailable.
-  }
-  applyTheme(dark);
-  siteTitle.append(themeToggle);
-
-  themeToggle.addEventListener("click", () => {
-    dark = !dark;
-    applyTheme(dark);
+  syncTheme();
+  darkMode.addEventListener("change", () => {
+    syncTheme();
     try {
-      localStorage.setItem(themeKey, root.dataset.theme);
+      localStorage.setItem(themeKey, darkMode.checked ? "dark" : "light");
     } catch {
-      // Keep the current page's theme when the preference cannot be saved.
+      // The current page still follows the checkbox.
     }
   });
 }

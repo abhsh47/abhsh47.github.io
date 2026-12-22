@@ -25,7 +25,7 @@
   --serif: "Portfolio Serif", Georgia, serif;
   --sans: "DM Sans", system-ui, sans-serif;
 }
-:root[data-theme="dark"] {
+:root:is([data-theme="dark"], :has(#dark-mode:checked)) {
   color-scheme: dark;
   --paper: #121722;
   --white: #1c2332;
@@ -60,8 +60,9 @@ a:hover { color: var(--blue-hover); }
 .skip:focus { transform: none; }
 .site-header { position: relative; z-index: 2; border-bottom: 1px solid var(--line); }
 .site-title { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 18px 13px; }
-.theme-toggle { min-height: 37px; padding: 4px 10px; color: var(--blue); background: transparent; border: 1px solid var(--button-border); border-radius: 3px; font-size: .85rem; font-weight: 700; cursor: pointer; }
-.theme-toggle:hover, .theme-toggle[aria-pressed="true"] { background: var(--pale); }
+.theme-toggle { display: inline-flex; flex: none; align-items: center; gap: 7px; min-height: 40px; padding: 4px 10px; color: var(--blue); background: var(--white); border: 1px solid var(--button-border); border-radius: 3px; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.theme-toggle:hover { background: var(--pale); }
+.theme-toggle input { width: 16px; height: 16px; margin: 0; accent-color: var(--button-fill); cursor: inherit; }
 .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; font-weight: 700; }
 .brand-mark { width: 37px; height: 37px; display: grid; place-items: center; border-radius: 3px; background: var(--button-fill); color: white; font: 400 16px/1 var(--serif); }
 .site-nav { position: relative; }
