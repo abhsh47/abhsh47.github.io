@@ -1,3 +1,42 @@
+const siteTitle = document.querySelector(".site-title");
+
+if (siteTitle) {
+  const themeKey = "portfolio-theme";
+  const root = document.documentElement;
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  const themeToggle = document.createElement("button");
+  themeToggle.type = "button";
+  themeToggle.className = "theme-toggle";
+  themeToggle.textContent = "Dark mode";
+
+  function applyTheme(dark) {
+    root.dataset.theme = dark ? "dark" : "light";
+    themeToggle.setAttribute("aria-pressed", String(dark));
+    if (themeColor) {
+      themeColor.content = getComputedStyle(root).getPropertyValue("--paper").trim();
+    }
+  }
+
+  let dark = false;
+  try {
+    dark = localStorage.getItem(themeKey) === "dark";
+  } catch {
+    // The toggle still works on this page when storage is unavailable.
+  }
+  applyTheme(dark);
+  siteTitle.append(themeToggle);
+
+  themeToggle.addEventListener("click", () => {
+    dark = !dark;
+    applyTheme(dark);
+    try {
+      localStorage.setItem(themeKey, root.dataset.theme);
+    } catch {
+      // Keep the current page's theme when the preference cannot be saved.
+    }
+  });
+}
+
 const groups = [...document.querySelectorAll(".has-menu")].map((item) => ({
   item,
   toggle: item.querySelector(".submenu-toggle"),
